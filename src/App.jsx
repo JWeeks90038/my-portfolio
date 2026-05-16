@@ -55,15 +55,18 @@ function HomePage() {
                 <div className="device-card-stack">
                   <div className="device-card">
                     <span>Realtime state</span>
-                    <strong>Map, sync, notifications</strong>
+                    <strong>Live mobile coordination</strong>
+                    <p>Map, sync, notifications</p>
                   </div>
                   <div className="device-card">
                     <span>Store readiness</span>
-                    <strong>Review-safe UX and submission workflows</strong>
+                    <strong>Review-safe release paths</strong>
+                    <p>Review-safe UX and submission workflows</p>
                   </div>
                   <div className="device-card">
                     <span>Operations</span>
-                    <strong>Inventory, payments, and support loops</strong>
+                    <strong>Business-critical support loops</strong>
+                    <p>Inventory, payments, and support loops</p>
                   </div>
                 </div>
               </div>
@@ -151,7 +154,7 @@ function HomePage() {
           </div>
           <div className="about-preview-aside">
             <div className="portrait-card page-panel">
-              <img className="portrait-image" src="/jonas-img.png" alt="Jonas Weeks" />
+              <img className="portrait-image" src="/jw-headshot.png" alt="Jonas Weeks" />
             </div>
             <div className="timeline-card">
               <div className="timeline-row">

@@ -572,6 +572,7 @@ textarea {
 .eyebrow-copy,
 .page-intro,
 .hero-summary,
+.device-card p,
 .signal-card p,
 .principle-card p,
 .editorial-copy p,
@@ -751,6 +752,7 @@ h2 {
 .device-card,
 .micro-list-row,
 .signal-card {
+  display: grid;
   gap: 0.4rem;
 }
 
@@ -779,6 +781,7 @@ h2 {
 .principle-card h3,
 .timeline-row strong,
 .app-card h3,
+.about-matrix-item h3,
 .case-study-card h2,
 .contact-method-card strong,
 .about-matrix strong,
@@ -829,6 +832,38 @@ h2 {
 .contact-methods,
 .about-matrix {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-matrix {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.about-matrix-header {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+.about-matrix-header p,
+.about-matrix-item p {
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.about-matrix-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-matrix-item {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .page-section {
@@ -1207,6 +1242,8 @@ h2 {
 }
 
 .website-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: calc(var(--radius-lg) - 4px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1216,7 +1253,7 @@ h2 {
 .website-card-image {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
 }
@@ -1316,6 +1353,7 @@ h2 {
   .principles-grid,
   .about-preview-grid,
   .about-page-grid,
+  .about-matrix-grid,
   .contact-grid,
   .case-study-summary,
   .case-study-content,

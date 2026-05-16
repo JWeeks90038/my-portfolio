@@ -76,7 +76,7 @@ export const websiteProjects = [
     id: 'mindful-gateway-therapy',
     name: 'Mindful Gateway Therapy',
     url: 'https://mindfulgatewaytherapy.com/',
-    image: '/MGT-Screen-Grab.png',
+    image: '/MGT-Screenshot.png',
     category: 'Therapy practice website',
     summary:
       'A calm, accessible marketing site for a licensed therapist, focused on clarity, trust, and an approachable path for prospective clients.',

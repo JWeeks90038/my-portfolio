@@ -44,21 +44,38 @@ export default function AboutPage() {
       </section>
 
       <section className="about-matrix page-panel">
-        <div>
-          <span className="outcome-label">Product</span>
-          <strong>Feature framing, user flows, and interface priorities built for mobile behavior.</strong>
+        <div className="about-matrix-header">
+          <span className="section-label">How I Work</span>
+          <p>
+            The work spans product thinking, engineering depth, release execution, and practical
+            collaboration with the people running the business.
+          </p>
         </div>
-        <div>
-          <span className="outcome-label">Engineering</span>
-          <strong>React Native and backend systems that support real-time state, inventory, and APIs.</strong>
-        </div>
-        <div>
-          <span className="outcome-label">Shipping</span>
-          <strong>Release preparation, store review awareness, bug fixes, and production follow-through.</strong>
-        </div>
-        <div>
-          <span className="outcome-label">Collaboration</span>
-          <strong>Clear communication with founders, operators, and clients who need practical delivery.</strong>
+
+        <div className="about-matrix-grid">
+          <article className="about-matrix-item">
+            <span className="outcome-label">Product</span>
+            <h3>Mobile-first product structure</h3>
+            <p>Feature framing, user flows, and interface priorities built for mobile behavior.</p>
+          </article>
+
+          <article className="about-matrix-item">
+            <span className="outcome-label">Engineering</span>
+            <h3>Systems that hold up in production</h3>
+            <p>React Native and backend systems that support real-time state, inventory, and APIs.</p>
+          </article>
+
+          <article className="about-matrix-item">
+            <span className="outcome-label">Shipping</span>
+            <h3>Release readiness beyond the build</h3>
+            <p>Release preparation, store review awareness, bug fixes, and production follow-through.</p>
+          </article>
+
+          <article className="about-matrix-item">
+            <span className="outcome-label">Collaboration</span>
+            <h3>Clear communication with operators</h3>
+            <p>Clear communication with founders, operators, and clients who need practical delivery.</p>
+          </article>
         </div>
       </section>
     </div>
