@@ -101,15 +101,15 @@ export const websiteProjects = [
 export const operatingPrinciples = [
   {
     icon: '01',
-    title: 'Design for actual mobile context',
+    title: 'Design for real mobile conditions',
     description:
-      'Sessions are shorter, inputs are noisier, and state needs to stay legible. I treat mobile as its own product environment, not a smaller website.',
+      'Sessions are shorter, inputs are messier, and state has to stay legible. I treat mobile as its own product environment, not a smaller website.',
   },
   {
     icon: '02',
     title: 'Build the operational layer too',
     description:
-      'The best mobile products work because the backend logic, sync model, and support workflows are as considered as the visible UI.',
+      'Strong mobile products depend on backend logic, sync behavior, and support workflows being as considered as the interface itself.',
   },
   {
     icon: '03',
@@ -121,7 +121,7 @@ export const operatingPrinciples = [
     icon: '04',
     title: 'Keep the interface calm',
     description:
-      'Advanced products should feel clear and inevitable. Visual depth, motion, and hierarchy should support trust, not compete for attention.',
+      'Advanced products should feel clear and inevitable. Motion, hierarchy, and visual depth should build trust, not compete for attention.',
   },
 ];
 
@@ -137,7 +137,7 @@ export const caseStudies = [
     designThinking:
       'The app experience was shaped around confidence. Every selectable option needed to reflect actual supply, and the interface had to communicate constraints without feeling punitive.',
     architecture:
-      'Expo and Firebase powered the mobile and backend layers, with inventory-aware service logic, user account flows, and synchronized product availability across app screens.',
+      'Expo, Firebase and Railway powered the mobile and backend layers, with inventory-aware service logic, user account flows, and synchronized product availability across app screens.',
     challenges: [
       'Representing granular weight-based stock availability cleanly on mobile.',
       'Preserving a smooth storefront feel while preventing invalid orders.',

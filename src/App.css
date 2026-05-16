@@ -361,10 +361,15 @@ textarea {
   padding: 0 0 2rem;
 }
 
-.shell-topbar > div:first-child {
+.shell-topbar > div:first-child,
+.brand-home {
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.brand-home {
+  min-width: 0;
 }
 
 .brand-mark {
@@ -491,6 +496,22 @@ textarea {
   padding: clamp(1.4rem, 2vw, 2.5rem);
 }
 
+.page-header-panel {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.page-header-panel h1,
+.page-header-panel .page-intro {
+  max-width: 18ch;
+}
+
+.page-header-panel .page-intro {
+  max-width: 60ch;
+}
+
 .eyebrow-row,
 .section-heading,
 .hero-actions,
@@ -536,6 +557,18 @@ textarea {
 .section-heading,
 .hero-grid {
   gap: 1.5rem;
+}
+
+.section-heading {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.section-heading > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
 }
 
 .eyebrow-pill,
@@ -684,6 +717,108 @@ h2 {
   gap: 1rem;
 }
 
+.hero-copy,
+.signal-card,
+.principle-card,
+.timeline-card,
+.app-card,
+.case-study-card,
+.contact-copy,
+.contact-form-panel,
+.about-system-panel,
+.about-matrix,
+.editorial-copy,
+.about-matrix-item,
+.website-card,
+.website-card-body,
+.website-card-heading,
+.website-card-impact,
+.case-study-section,
+.case-study-summary,
+.footer-copy {
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-panel,
+.hero-copy,
+.hero-device-cluster,
+.device-primary,
+.device-secondary,
+.device-screen,
+.device-card-stack,
+.device-card,
+.device-topline,
+.micro-list,
+.micro-list-row {
+  justify-items: start;
+  text-align: left;
+}
+
+.hero-panel .eyebrow-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.hero-panel .eyebrow-pill,
+.hero-panel .eyebrow-copy,
+.hero-panel .hero-kicker,
+.hero-panel .eyebrow-row > * {
+  justify-self: center;
+  text-align: center;
+}
+
+.hero-panel .hero-actions,
+.hero-panel .app-card-header,
+.hero-panel .app-card-footer,
+.hero-panel .micro-list-row {
+  justify-content: center;
+}
+
+.hero-panel .micro-list-row {
+  align-items: center;
+}
+
+.hero-panel .device-topline {
+  justify-items: center;
+}
+
+.hero-panel .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  justify-items: center;
+}
+
+.hero-panel h1 {
+  max-width: 18ch;
+}
+
+.hero-panel .hero-device-cluster {
+  display: grid;
+  justify-content: stretch;
+  align-items: stretch;
+  width: 100%;
+  gap: 1rem;
+}
+
+.hero-panel .hero-copy,
+.hero-panel .device-primary,
+.hero-panel .device-secondary,
+.hero-panel .device-screen,
+.hero-panel .device-card,
+.hero-panel .micro-list,
+.hero-panel .micro-list-row {
+  justify-items: center;
+  text-align: center;
+}
+
 .hero-device-cluster {
   display: flex;
   justify-content: flex-end;
@@ -701,14 +836,14 @@ h2 {
 }
 
 .device-primary {
-  width: min(100%, 360px);
+  width: 100%;
   padding: 1rem;
 }
 
 .device-secondary {
-  width: min(100%, 220px);
+  width: 100%;
   padding: 1rem;
-  transform: translateY(30px);
+  transform: none;
 }
 
 .device-screen {
@@ -738,6 +873,20 @@ h2 {
 .micro-list,
 .signal-grid {
   gap: 0.85rem;
+}
+
+.hero-panel .device-card-stack {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.hero-panel .micro-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.hero-panel .status-chip-live {
+  justify-self: center;
 }
 
 .device-card,
@@ -817,6 +966,25 @@ h2 {
   gap: 1rem;
 }
 
+.page-section,
+.card-grid,
+.principles-grid,
+.app-list-grid,
+.signal-grid,
+.case-study-content,
+.case-study-summary,
+.about-page-grid,
+.contact-form-grid,
+.contact-methods,
+.about-matrix,
+.contact-grid,
+.case-study-list,
+.about-preview-grid,
+.about-matrix-grid,
+.websites-grid {
+  justify-items: center;
+}
+
 .signal-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 1rem;
@@ -836,13 +1004,30 @@ h2 {
 .about-preview-grid,
 .about-preview-aside,
 .about-page-grid,
-.contact-grid,
 .case-study-summary,
 .case-study-content,
 .contact-form-grid,
 .contact-methods,
 .about-matrix {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact-grid {
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.contact-form-panel {
+  width: 100%;
+  max-width: 100%;
+}
+
+.contact-form {
+  width: 100%;
+}
+
+.contact-form-grid {
+  width: 100%;
 }
 
 .about-matrix {
@@ -875,6 +1060,21 @@ h2 {
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.about-preview-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.72fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.timeline-card {
+  height: 100%;
+  align-content: start;
+}
+
+.about-preview-portrait,
+.about-preview-timeline {
+  height: 100%;
 }
 
 .page-section {
@@ -956,6 +1156,10 @@ h2 {
 }
 
 .portrait-card {
+  width: 100%;
+  max-width: 320px;
+  justify-self: center;
+  align-self: start;
   padding: 0.85rem;
 }
 
@@ -964,7 +1168,7 @@ h2 {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 18%;
   border-radius: calc(var(--radius-lg) - 6px);
   box-shadow: var(--shadow-soft);
 }
@@ -976,10 +1180,17 @@ h2 {
 }
 
 .contact-banner {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  justify-items: center;
   align-items: center;
   gap: 1rem;
+  text-align: center;
+}
+
+.contact-banner > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
 }
 
 .app-card {
@@ -1036,6 +1247,7 @@ h2 {
 .case-study-meta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.55rem;
 }
 
@@ -1056,10 +1268,11 @@ h2 {
 .app-card-impact {
   padding-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  justify-items: center;
 }
 
 .outcome-tag {
-  justify-self: flex-start;
+  justify-self: center;
   padding: 0.5rem 0.8rem;
   background: rgba(216, 232, 255, 0.08);
   border: 1px solid rgba(216, 232, 255, 0.1);
@@ -1088,12 +1301,22 @@ h2 {
 }
 
 .contact-methods {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  grid-template-columns: minmax(260px, 1.45fr) repeat(3, minmax(0, 1fr));
+  align-items: stretch;
 }
 
 .contact-method-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
   gap: 0.75rem;
-  justify-content: flex-start;
+  justify-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.contact-method-card--email {
+  grid-column: auto;
 }
 
 .contact-method-card > div {
@@ -1107,13 +1330,27 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+.contact-method-card span {
+  line-height: 1.55;
+}
+
+.contact-method-value--email {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+}
+
 .form-field {
   display: grid;
   gap: 0.45rem;
+  justify-items: center;
+  text-align: center;
 }
 
 .form-field.full-width {
   grid-column: 1 / -1;
+  width: 100%;
 }
 
 .form-field input,
@@ -1141,15 +1378,21 @@ h2 {
 
 .form-response {
   color: var(--accent-strong);
+  text-align: center;
 }
 
 .site-footer {
+  display: grid;
+  justify-items: center;
   padding: 2.25rem 0 0.5rem;
 }
 
 .footer-row {
-  align-items: flex-end;
+  display: grid;
+  justify-items: center;
+  align-items: center;
   gap: 1.5rem;
+  text-align: center;
 }
 
 .footer-copy {
@@ -1162,6 +1405,7 @@ h2 {
 
 .store-presence {
   margin-top: 1rem;
+  justify-items: center;
 }
 
 .store-presence-label {
@@ -1175,6 +1419,7 @@ h2 {
 
 .store-badge-row {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
@@ -1195,6 +1440,7 @@ h2 {
 
 .footer-socials {
   display: flex;
+  justify-content: center;
   gap: 0.8rem;
   flex-wrap: wrap;
 }
@@ -1315,6 +1561,7 @@ h2 {
   margin-top: 1rem;
   color: var(--text-muted);
   font-size: 0.92rem;
+  text-align: center;
 }
 
 .website-card,
@@ -1377,7 +1624,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  justify-self: flex-start;
+  justify-self: center;
   padding: 0.95rem 1.2rem;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.04);
@@ -1435,6 +1682,23 @@ h2 {
 
 .dock-link.active span {
   color: var(--text);
+}
+
+.hero-actions,
+.contact-actions,
+.footer-socials,
+.store-badge-row,
+.timeline-row,
+.micro-list-row,
+.app-card-header,
+.app-card-footer {
+  justify-content: center;
+}
+
+.contact-actions {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 @media (max-width: 900px) {
@@ -1530,7 +1794,7 @@ h2 {
   .hero-actions,
   .contact-actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .dock-link {

@@ -52,11 +52,11 @@ export default function ContactPage() {
           </p>
 
           <div className="contact-methods">
-            <a className="contact-method-card" href="mailto:jonasweeks.dev@gmail.com">
+            <a className="contact-method-card contact-method-card--email" href="mailto:jonasweeks.dev@gmail.com">
               <FaEnvelope />
               <div>
                 <strong>Email</strong>
-                <span>jonasweeks.dev@gmail.com</span>
+                <span className="contact-method-value contact-method-value--email">jonasweeks.dev@gmail.com</span>
               </div>
             </a>
             <a className="contact-method-card" href="https://github.com/JWeeks90038" target="_blank" rel="noreferrer">
@@ -71,6 +71,13 @@ export default function ContactPage() {
               <div>
                 <strong>LinkedIn</strong>
                 <span>Professional contact</span>
+              </div>
+            </a>
+            <a className="contact-method-card" href="https://www.instagram.com/treecastle82/" target="_blank" rel="noreferrer">
+              <FaInstagram />
+              <div>
+                <strong>Instagram</strong>
+                <span>Creative process and updates</span>
               </div>
             </a>
           </div>
@@ -105,15 +112,6 @@ export default function ContactPage() {
             </div>
             {formMessage ? <p className="form-response">{formMessage}</p> : null}
           </form>
-          <div className="contact-methods">
-            <a className="contact-method-card" href="https://www.instagram.com/treecastle82/" target="_blank" rel="noreferrer">
-              <FaInstagram />
-              <div>
-                <strong>Instagram</strong>
-                <span>Creative process and updates</span>
-              </div>
-            </a>
-          </div>
         </article>
       </section>
     </div>

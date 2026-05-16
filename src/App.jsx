@@ -21,7 +21,7 @@ function HomePage() {
     <div className="page page-home">
       <section className="hero-panel page-panel">
         <div className="eyebrow-row">
-          <span className="eyebrow-pill">Mobile Product Engineer</span>
+          <span className="eyebrow-pill">Mobile Product Developer</span>
           <span className="eyebrow-copy">iOS + Android shipping experience from architecture to release</span>
         </div>
         <div className="hero-grid">
@@ -117,8 +117,8 @@ function HomePage() {
       <section className="page-section">
         <div className="section-heading">
           <div>
-            <span className="section-label">Operating System</span>
-            <h2>How I approach mobile product delivery.</h2>
+            <span className="section-label">Approach</span>
+            <h2>How I build and ship mobile products.</h2>
           </div>
         </div>
         <div className="principles-grid">
@@ -152,31 +152,29 @@ function HomePage() {
               is software that feels considered before it feels impressive.
             </p>
           </div>
-          <div className="about-preview-aside">
-            <div className="portrait-card page-panel">
-              <img className="portrait-image" src="/jw-headshot.png" alt="Jonas Weeks" />
+          <div className="portrait-card page-panel about-preview-portrait">
+            <img className="portrait-image" src="/jw-headshot.png" alt="Jonas Weeks" />
+          </div>
+          <div className="timeline-card about-preview-timeline">
+            <div className="timeline-row">
+              <FaRegCircle />
+              <div>
+                <strong>Product framing</strong>
+                <span>Clarify user jobs, operational constraints, and what must feel instant.</span>
+              </div>
             </div>
-            <div className="timeline-card">
-              <div className="timeline-row">
-                <FaRegCircle />
-                <div>
-                  <strong>Product framing</strong>
-                  <span>Clarify user jobs, operational constraints, and what must feel instant.</span>
-                </div>
+            <div className="timeline-row">
+              <FaMobileAlt />
+              <div>
+                <strong>Interface and system build</strong>
+                <span>Design app flows, real-time data paths, permissions, and platform behavior.</span>
               </div>
-              <div className="timeline-row">
-                <FaMobileAlt />
-                <div>
-                  <strong>Interface and system build</strong>
-                  <span>Design app flows, real-time data paths, permissions, and platform behavior.</span>
-                </div>
-              </div>
-              <div className="timeline-row">
-                <FaRocket />
-                <div>
-                  <strong>Store submission and iteration</strong>
-                  <span>Prepare releases, resolve review issues, and support the product after launch.</span>
-                </div>
+            </div>
+            <div className="timeline-row">
+              <FaRocket />
+              <div>
+                <strong>Store submission and iteration</strong>
+                <span>Prepare releases, resolve review issues, and support the product after launch.</span>
               </div>
             </div>
           </div>
@@ -280,13 +278,13 @@ function AppShell() {
 
       <div className="shell-frame">
         <header className="shell-topbar">
-          <div>
+          <Link to="/" className="brand-home" aria-label="Go to home page">
             <span className="brand-mark">JW</span>
             <div className="brand-copy">
               <strong>Jonas Weeks</strong>
               <span>Mobile app developer for modern product systems</span>
             </div>
-          </div>
+          </Link>
           <div className="topbar-controls">
             <div className="theme-switch" aria-label="Theme toggle">
               <button
