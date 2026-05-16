@@ -282,12 +282,12 @@ textarea {
   --panel: rgba(255, 255, 255, 0.76);
   --panel-strong: rgba(255, 255, 255, 0.92);
   --panel-border: rgba(15, 23, 42, 0.08);
-  --text: #0f1724;
-  --text-soft: #445063;
-  --text-muted: #697487;
+  --text: #08111f;
+  --text-soft: #1f2f43;
+  --text-muted: #43546a;
   --accent: #5c89d9;
-  --accent-strong: #284571;
-  --accent-warm: #4f5f88;
+  --accent-strong: #173255;
+  --accent-warm: #364866;
   --success: #2f8f60;
   --shadow: 0 28px 60px rgba(28, 40, 61, 0.12);
   --shadow-soft: 0 14px 30px rgba(28, 40, 61, 0.08);
@@ -628,6 +628,11 @@ h1 {
   max-width: 12ch;
 }
 
+.app-shell[data-theme='light'] .brand-copy strong,
+.app-shell[data-theme='light'] h1 {
+  color: #050d18;
+}
+
 h2 {
   font-size: clamp(2rem, 4vw, 3.4rem);
   max-width: 14ch;
@@ -717,6 +722,12 @@ h2 {
   background: rgba(137, 208, 175, 0.16);
   color: #dff5e7;
   border: 1px solid rgba(137, 208, 175, 0.24);
+}
+
+.app-shell[data-theme='light'] .status-chip-live {
+  background: rgba(47, 143, 96, 0.14);
+  color: #173824;
+  border-color: rgba(47, 143, 96, 0.2);
 }
 
 .device-topline {
@@ -937,6 +948,11 @@ h2 {
 
 .timeline-row {
   gap: 0.9rem;
+}
+
+.timeline-row > div {
+  display: grid;
+  gap: 0.3rem;
 }
 
 .portrait-card {
@@ -1213,6 +1229,82 @@ h2 {
 .app-shell[data-theme='light'] .app-card,
 .app-shell[data-theme='light'] .editorial-copy {
   background: rgba(255, 255, 255, 0.72);
+}
+
+.app-shell[data-theme='light'] h1,
+.app-shell[data-theme='light'] h2,
+.app-shell[data-theme='light'] h3,
+.app-shell[data-theme='light'] h4,
+.app-shell[data-theme='light'] strong,
+.app-shell[data-theme='light'] .theme-toggle.active,
+.app-shell[data-theme='light'] .primary-action,
+.app-shell[data-theme='light'] .secondary-action,
+.app-shell[data-theme='light'] .app-card-link,
+.app-shell[data-theme='light'] .submit-button,
+.app-shell[data-theme='light'] .website-card-link,
+.app-shell[data-theme='light'] .dock-link.active,
+.app-shell[data-theme='light'] .dock-link.active span {
+  color: #050d18;
+}
+
+.app-shell[data-theme='light'] p,
+.app-shell[data-theme='light'] li,
+.app-shell[data-theme='light'] span,
+.app-shell[data-theme='light'] .brand-copy span,
+.app-shell[data-theme='light'] .topbar-status,
+.app-shell[data-theme='light'] .eyebrow-copy,
+.app-shell[data-theme='light'] .hero-summary,
+.app-shell[data-theme='light'] .page-intro,
+.app-shell[data-theme='light'] .signal-card p,
+.app-shell[data-theme='light'] .principle-card p,
+.app-shell[data-theme='light'] .editorial-copy p,
+.app-shell[data-theme='light'] .timeline-row span,
+.app-shell[data-theme='light'] .app-card-summary,
+.app-shell[data-theme='light'] .app-card-outcome,
+.app-shell[data-theme='light'] .app-card-impact-copy,
+.app-shell[data-theme='light'] .case-study-section p,
+.app-shell[data-theme='light'] .case-study-section li,
+.app-shell[data-theme='light'] .contact-copy p,
+.app-shell[data-theme='light'] .footer-copy p,
+.app-shell[data-theme='light'] .contact-method-card span,
+.app-shell[data-theme='light'] .field-note,
+.app-shell[data-theme='light'] .field-label,
+.app-shell[data-theme='light'] .micro-list-row span,
+.app-shell[data-theme='light'] .device-card p,
+.app-shell[data-theme='light'] .about-copy p,
+.app-shell[data-theme='light'] .website-card-summary,
+.app-shell[data-theme='light'] .website-card-impact p,
+.app-shell[data-theme='light'] .website-card-note,
+.app-shell[data-theme='light'] .footer-socials a,
+.app-shell[data-theme='light'] .theme-toggle,
+.app-shell[data-theme='light'] .dock-link {
+  color: #223246;
+}
+
+.app-shell[data-theme='light'] .hero-kicker,
+.app-shell[data-theme='light'] .app-card-tagline,
+.app-shell[data-theme='light'] .device-topline,
+.app-shell[data-theme='light'] .footer-heading,
+.app-shell[data-theme='light'] .outcome-label,
+.app-shell[data-theme='light'] .store-presence-label,
+.app-shell[data-theme='light'] .device-card span,
+.app-shell[data-theme='light'] .micro-list-row span,
+.app-shell[data-theme='light'] .signal-card span,
+.app-shell[data-theme='light'] .dock-link span,
+.app-shell[data-theme='light'] .footer-meta {
+  color: #43546a;
+}
+
+.app-shell[data-theme='light'] .eyebrow-pill,
+.app-shell[data-theme='light'] .section-label,
+.app-shell[data-theme='light'] .text-link,
+.app-shell[data-theme='light'] .brand-mark,
+.app-shell[data-theme='light'] .principle-icon,
+.app-shell[data-theme='light'] .timeline-row svg,
+.app-shell[data-theme='light'] .stack-chip,
+.app-shell[data-theme='light'] .outcome-tag,
+.app-shell[data-theme='light'] .form-response {
+  color: #173255;
 }
 
 .app-shell[data-theme='light'] .store-badge {
