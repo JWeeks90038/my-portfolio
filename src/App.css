@@ -1724,6 +1724,29 @@ h2 {
     flex-direction: column;
   }
 
+  .hero-panel .device-card-stack,
+  .hero-panel .micro-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel .device-topline,
+  .hero-panel .device-screen,
+  .hero-panel .device-card,
+  .hero-panel .micro-list,
+  .hero-panel .micro-list-row {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .hero-panel .micro-list-row {
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .hero-panel .status-chip-live {
+    justify-self: start;
+  }
+
   .device-primary,
   .device-secondary {
     width: 100%;
