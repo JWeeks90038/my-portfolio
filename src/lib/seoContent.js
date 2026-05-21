@@ -124,7 +124,7 @@ export const servicePages = [
 export const locationPages = [
   {
     slug: 'murrieta-web-developer',
-    pathname: '/locations/murrieta-web-developer',
+    pathname: '/murrieta-web-developer',
     sectionLabel: 'Location',
     title: 'Murrieta Web Developer | React, Next.js, Full Stack Websites',
     description:
@@ -175,7 +175,7 @@ export const locationPages = [
   },
   {
     slug: 'temecula-web-developer',
-    pathname: '/locations/temecula-web-developer',
+    pathname: '/temecula-web-developer',
     sectionLabel: 'Location',
     title: 'Temecula Web Developer | Full Stack Websites for Local Businesses',
     description:
@@ -226,7 +226,7 @@ export const locationPages = [
   },
   {
     slug: 'inland-empire-mobile-app-developer',
-    pathname: '/locations/inland-empire-mobile-app-developer',
+    pathname: '/inland-empire-mobile-app-developer',
     sectionLabel: 'Location',
     title: 'Inland Empire Mobile App Developer | React Native, iOS, Android',
     description:
