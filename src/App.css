@@ -146,7 +146,7 @@ textarea {
 .splash-ring--outer {
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
-  animation: splash-ring-breathe 1800ms ease-out 120ms both, splash-ring-rotate 20s linear infinite;
+  animation: splash-ring-breathe 1800ms ease-out 120ms both, splash-ring-rotate 14s linear infinite;
 }
 
 .splash-ring--inner {
@@ -162,7 +162,7 @@ textarea {
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
-  animation: splash-ring-draw 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both, splash-ring-revolve 28s linear infinite;
+  animation: splash-ring-draw 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both, splash-ring-revolve 19s linear infinite;
 }
 
 .splash-screen__name {
@@ -1075,12 +1075,12 @@ h2 {
 }
 
 .tech-card {
+  width: 100%;
   justify-items: start;
   text-align: left;
   gap: 1rem;
 }
 
-.tech-chip-row,
 .app-card-metrics,
 .website-results-row,
 .app-card-link-row,
@@ -1089,6 +1089,34 @@ h2 {
   flex-wrap: wrap;
   gap: 0.65rem;
   justify-content: center;
+}
+
+.tech-card-header {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.tech-card-header h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.tech-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.tech-list-item {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-soft);
 }
 
 .app-card-category {
@@ -1938,6 +1966,10 @@ h2 {
     grid-template-columns: 1fr;
     justify-items: center;
     text-align: center;
+  }
+
+  .tech-list {
+    grid-template-columns: 1fr;
   }
 
   .hero-panel .device-card-stack,

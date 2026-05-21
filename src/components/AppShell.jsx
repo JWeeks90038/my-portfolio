@@ -60,7 +60,7 @@ export default function AppShell({ children }) {
       return undefined;
     }
 
-    const visibleDuration = prefersReducedMotion ? 220 : 5000;
+    const visibleDuration = prefersReducedMotion ? 220 : 3580;
     const exitDuration = prefersReducedMotion ? 180 : 420;
     const previousOverflow = document.body.style.overflow;
 

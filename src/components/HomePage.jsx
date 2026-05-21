@@ -47,7 +47,6 @@ export default function HomePage() {
     <div className="page page-home">
       <section className="hero-panel page-panel">
         <div className="eyebrow-row">
-          <span className="eyebrow-pill">Jonas Weeks</span>
           <span className="eyebrow-copy">Full stack developer for startups, SaaS products, AI tools, and modern business platforms.</span>
         </div>
         <div className="hero-grid">
@@ -278,10 +277,13 @@ export default function HomePage() {
         <div className="tech-grid">
           {techStackGroups.map((group) => (
             <article key={group.title} className="tech-card page-panel">
-              <span className="section-label">{group.title}</span>
-              <div className="tech-chip-row">
+              <div className="tech-card-header">
+                <span className="section-label">Tech Focus</span>
+                <h3>{group.title}</h3>
+              </div>
+              <div className="tech-list" role="list">
                 {group.items.map((item) => (
-                  <span key={item} className="stack-chip tech-chip">
+                  <span key={item} className="tech-list-item" role="listitem">
                     {item}
                   </span>
                 ))}
