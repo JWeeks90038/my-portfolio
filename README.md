@@ -1,12 +1,27 @@
-# React + Vite
+## Jonas Weeks Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a Next.js portfolio site with static route generation, route-level metadata, JSON-LD structured data, and generated SEO metadata routes for `robots.txt` and `sitemap.xml`.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `npm run dev` starts the local development server.
+- `npm run build` creates the production build.
+- `npm run preview` starts the production server after a successful build.
 
-## Expanding the ESLint configuration
+## Search Engine Verification
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Create a local `.env.local` file based on `.env.example` and add your verification tokens:
+
+- `GOOGLE_SITE_VERIFICATION=...`
+- `BING_SITE_VERIFICATION=...`
+
+The values are automatically exposed through the Next metadata configuration and will render the required verification meta tags.
+
+## Sitemap Submission
+
+After deployment, submit the sitemap in both platforms:
+
+1. Google Search Console: submit `https://jonasweeks.com/sitemap.xml`
+2. Bing Webmaster Tools: submit `https://jonasweeks.com/sitemap.xml`
+
+This repository cannot perform those submissions for you because they require your account access.

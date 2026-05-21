@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { FaArrowRight } from 'react-icons/fa';
 import { websiteProjects } from './portfolioData';
 
@@ -18,7 +19,14 @@ export default function WebsitesPage() {
         {websiteProjects.map((project) => (
           <article key={project.id} className="website-card page-panel">
             <div className="website-card-media">
-              <img className="website-card-image" src={project.image} alt={`${project.name} website preview`} loading="lazy" decoding="async" />
+              <Image
+                className="website-card-image"
+                src={project.image}
+                alt={`${project.name} website preview`}
+                width={1600}
+                height={1000}
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
 
             <div className="website-card-body">

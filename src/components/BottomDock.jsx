@@ -1,31 +1,37 @@
-import { NavLink } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { FaBookOpen, FaGlobe, FaHome, FaMobileAlt, FaRegEnvelope, FaUserAlt } from 'react-icons/fa';
 
 const dockItems = [
-  { to: '/', label: 'Home', icon: FaHome },
-  { to: '/apps', label: 'Apps', icon: FaMobileAlt },
-  { to: '/websites', label: 'Websites', icon: FaGlobe },
-  { to: '/case-studies', label: 'Case Studies', icon: FaBookOpen },
-  { to: '/about', label: 'About', icon: FaUserAlt },
-  { to: '/contact', label: 'Contact', icon: FaRegEnvelope },
+  { href: '/', label: 'Home', icon: FaHome },
+  { href: '/apps', label: 'Apps', icon: FaMobileAlt },
+  { href: '/websites', label: 'Websites', icon: FaGlobe },
+  { href: '/case-studies', label: 'Case Studies', icon: FaBookOpen },
+  { href: '/about', label: 'About', icon: FaUserAlt },
+  { href: '/contact', label: 'Contact', icon: FaRegEnvelope },
 ];
 
 export default function BottomDock() {
+  const pathname = usePathname();
+
   return (
     <nav className="bottom-dock" aria-label="Primary navigation">
       <div className="dock-list">
         {dockItems.map((item) => {
           const Icon = item.icon;
+          const isActive = item.href === '/' ? pathname === '/' : pathname === item.href;
+
           return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `dock-link${isActive ? ' active' : ''}`}
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`dock-link${isActive ? ' active' : ''}`}
             >
               <Icon />
               <span>{item.label}</span>
-            </NavLink>
+            </Link>
           );
         })}
       </div>

@@ -1072,7 +1072,6 @@ h2 {
   align-content: start;
 }
 
-.about-preview-portrait,
 .about-preview-timeline {
   height: 100%;
 }
@@ -1163,10 +1162,13 @@ h2 {
   padding: 0.85rem;
 }
 
-.portrait-image {
-  display: block;
+.portrait-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
+}
+
+.portrait-image {
   object-fit: cover;
   object-position: center 18%;
   border-radius: calc(var(--radius-lg) - 6px);
@@ -1424,6 +1426,55 @@ h2 {
   gap: 0.75rem;
 }
 
+.footer-link-groups,
+.footer-link-group,
+.seo-copy-card,
+.seo-list-card,
+.seo-index-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.footer-link-groups {
+  margin-top: 0.5rem;
+}
+
+.footer-inline-links,
+.seo-link-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.footer-inline-links a {
+  color: var(--text-soft);
+}
+
+.seo-hero-panel {
+  justify-items: start;
+  text-align: left;
+}
+
+.seo-intro-copy {
+  max-width: 60rem;
+}
+
+.seo-outline-grid,
+.seo-list-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.seo-bullet-list {
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1.25rem;
+  color: var(--text-soft);
+}
+
+.seo-related-links {
+  gap: 1.25rem;
+}
+
 .store-badge {
   height: 2.35rem;
   width: auto;
@@ -1582,7 +1633,8 @@ h2 {
 
 .website-card-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: clamp(220px, 32vw, 340px);
   overflow: hidden;
   border-radius: calc(var(--radius-lg) - 4px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1771,6 +1823,11 @@ h2 {
 }
 
 @media (max-width: 720px) {
+  .seo-outline-grid,
+  .seo-list-grid {
+    grid-template-columns: 1fr;
+  }
+
   :root {
     --dock-height: 94px;
   }

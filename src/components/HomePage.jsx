@@ -1,21 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Image from 'next/image';
+import Link from 'next/link';
 import { FaArrowRight, FaCheckCircle, FaMobileAlt, FaRegCircle, FaRocket } from 'react-icons/fa';
-import BottomDock from './components/BottomDock';
-import AppCard from './components/AppCard';
-import SiteFooter from './components/SiteFooter';
-import SplashScreen from './components/SplashScreen';
-import AboutPage from './AboutPage';
-import ContactPage from './ContactPage';
-import ProjectsPage from './ProjectsPage';
-import FootagePage from './FootagePage';
-import WebsitesPage from './WebsitesPage';
-import ScrollToTop from './ScrollToTop';
-import Seo from './components/Seo';
-import { appProjects, operatingPrinciples, shippingSignals } from './portfolioData';
-import './App.css';
+import AppCard from './AppCard';
+import { appProjects, operatingPrinciples, shippingSignals } from '../portfolioData';
 
-function HomePage() {
+export default function HomePage() {
   const featuredApps = appProjects.slice(0, 2);
 
   return (
@@ -36,11 +25,11 @@ function HomePage() {
               San Diego, and across Southern California.
             </p>
             <div className="hero-actions">
-              <Link to="/apps" className="primary-action">
+              <Link href="/apps" className="primary-action">
                 Explore Apps
                 <FaArrowRight />
               </Link>
-              <Link to="/case-studies" className="secondary-action">
+              <Link href="/case-studies" className="secondary-action">
                 View Case Studies
               </Link>
             </div>
@@ -104,7 +93,7 @@ function HomePage() {
             <span className="section-label">Featured Apps</span>
             <h2>App experiences built for real operators, not portfolio theater.</h2>
           </div>
-          <Link to="/apps" className="text-link">
+          <Link href="/apps" className="text-link">
             All apps
             <FaArrowRight />
           </Link>
@@ -155,7 +144,15 @@ function HomePage() {
             </p>
           </div>
           <div className="portrait-card page-panel about-preview-portrait">
-            <img className="portrait-image" src="/jw-headshot.png" alt="Jonas Weeks, full stack web and mobile app developer" loading="lazy" decoding="async" />
+            <div className="portrait-frame">
+              <Image
+                className="portrait-image"
+                src="/jw-headshot.png"
+                alt="Jonas Weeks, full stack web and mobile app developer"
+                fill
+                sizes="(max-width: 768px) 100vw, 320px"
+              />
+            </div>
           </div>
           <div className="timeline-card about-preview-timeline">
             <div className="timeline-row">
@@ -188,153 +185,11 @@ function HomePage() {
           <span className="section-label">Available</span>
           <h2>Open to full stack web builds, mobile app development, and product modernization work.</h2>
         </div>
-        <Link to="/contact" className="primary-action">
+        <Link href="/contact" className="primary-action">
           Start a Conversation
           <FaCheckCircle />
         </Link>
       </section>
     </div>
   );
-}
-
-function AppShell() {
-  const location = useLocation();
-  const [theme, setTheme] = useState(() => window.localStorage.getItem('portfolio-theme') || 'dark');
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const [showSplash, setShowSplash] = useState(true);
-  const [splashPhase, setSplashPhase] = useState('visible');
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleMotionPreferenceChange = () => {
-      setPrefersReducedMotion(mediaQuery.matches);
-    };
-
-    handleMotionPreferenceChange();
-    mediaQuery.addEventListener('change', handleMotionPreferenceChange);
-
-    return () => mediaQuery.removeEventListener('change', handleMotionPreferenceChange);
-  }, []);
-
-  useEffect(() => {
-    if (!location.hash) {
-      return;
-    }
-
-    const targetId = location.hash.slice(1);
-    const timeout = window.setTimeout(() => {
-      const element = document.getElementById(targetId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 40);
-
-    return () => window.clearTimeout(timeout);
-  }, [location.hash, location.pathname]);
-
-  useEffect(() => {
-    window.localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    if (!showSplash) {
-      return undefined;
-    }
-
-    const visibleDuration = prefersReducedMotion ? 220 : 5000;
-    const exitDuration = prefersReducedMotion ? 180 : 420;
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = 'hidden';
-
-    const exitTimer = window.setTimeout(() => {
-      setSplashPhase('exiting');
-    }, visibleDuration);
-
-    const completeTimer = window.setTimeout(() => {
-      setShowSplash(false);
-      setSplashPhase('hidden');
-      document.body.style.overflow = previousOverflow;
-    }, visibleDuration + exitDuration);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(completeTimer);
-    };
-  }, [prefersReducedMotion, showSplash]);
-
-  const isSplashing = showSplash && splashPhase === 'visible';
-
-  return (
-    <div className={`app-shell${isSplashing ? ' is-splashing' : ''}`} data-theme={theme}>
-      <Seo />
-      <ScrollToTop />
-      {showSplash ? <SplashScreen phase={splashPhase} reducedMotion={prefersReducedMotion} /> : null}
-      <div className="ambient-backdrop" aria-hidden="true">
-        <div className="ambient-orb orb-a"></div>
-        <div className="ambient-orb orb-b"></div>
-        <div className="ambient-grid"></div>
-      </div>
-
-      <div className="shell-frame">
-        <header className="shell-topbar">
-          <Link to="/" className="brand-home" aria-label="Go to home page">
-            <span className="brand-mark">JW</span>
-            <div className="brand-copy">
-              <strong>Jonas Weeks</strong>
-              <span>Full stack web and mobile app developer in Murrieta, California</span>
-            </div>
-          </Link>
-          <div className="topbar-controls">
-            <div className="theme-switch" aria-label="Theme toggle">
-              <button
-                type="button"
-                className={`theme-toggle${theme === 'dark' ? ' active' : ''}`}
-                onClick={() => setTheme('dark')}
-                aria-pressed={theme === 'dark'}
-              >
-                Dark
-              </button>
-              <button
-                type="button"
-                className={`theme-toggle${theme === 'light' ? ' active' : ''}`}
-                onClick={() => setTheme('light')}
-                aria-pressed={theme === 'light'}
-              >
-                Light
-              </button>
-            </div>
-            <div className="topbar-status">
-              <span className="status-dot"></span>
-              Available for select projects
-            </div>
-          </div>
-        </header>
-
-        <main className="route-stage">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/apps" element={<ProjectsPage />} />
-            <Route path="/websites" element={<WebsitesPage />} />
-            <Route path="/case-studies" element={<FootagePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/projects" element={<Navigate to="/apps" replace />} />
-            <Route path="/footage" element={<Navigate to="/case-studies" replace />} />
-          </Routes>
-        </main>
-
-        <SiteFooter />
-      </div>
-
-      <BottomDock />
-    </div>
-  );
-}
-
-export default function App() {
-  return <AppShell />;
 }

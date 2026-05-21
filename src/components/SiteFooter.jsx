@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 export default function SiteFooter() {
@@ -10,11 +12,42 @@ export default function SiteFooter() {
             Focused on React, Node.js, and mobile product systems for clients in Murrieta,
             Temecula, the Inland Empire, Los Angeles, San Diego, and Southern California.
           </p>
+          <div className="footer-link-groups" aria-label="SEO content links">
+            <div className="footer-link-group">
+              <span className="store-presence-label">Services</span>
+              <div className="footer-inline-links">
+                <Link href="/services">All services</Link>
+                <Link href="/services/full-stack-web-development">Web development</Link>
+                <Link href="/services/mobile-app-development">Mobile app development</Link>
+              </div>
+            </div>
+            <div className="footer-link-group">
+              <span className="store-presence-label">Service areas</span>
+              <div className="footer-inline-links">
+                <Link href="/locations">All locations</Link>
+                <Link href="/locations/murrieta-web-developer">Murrieta</Link>
+                <Link href="/locations/temecula-web-developer">Temecula</Link>
+                <Link href="/locations/inland-empire-mobile-app-developer">Inland Empire</Link>
+              </div>
+            </div>
+          </div>
           <div className="store-presence" aria-label="Published platforms">
             <span className="store-presence-label">Shipped to</span>
             <div className="store-badge-row">
-              <img src="/apple-app-store-logo.png" alt="Apple App Store" className="store-badge" loading="lazy" decoding="async" />
-              <img src="/google-play-store-logo.png" alt="Google Play" className="store-badge" loading="lazy" decoding="async" />
+              <Image
+                src="/apple-app-store-logo.png"
+                alt="Apple App Store"
+                className="store-badge"
+                width={180}
+                height={56}
+              />
+              <Image
+                src="/google-play-store-logo.png"
+                alt="Google Play"
+                className="store-badge"
+                width={180}
+                height={56}
+              />
             </div>
           </div>
         </div>

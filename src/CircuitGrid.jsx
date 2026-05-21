@@ -7,6 +7,7 @@ function CircuitGrid({ width = 600, height = 200, nodeRows = 6, nodeCols = 14 })
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
+    const glitchState = glitchRef.current;
     let animationId;
     const nodes = [];
     const pulses = [];
@@ -49,11 +50,11 @@ function CircuitGrid({ width = 600, height = 200, nodeRows = 6, nodeCols = 14 })
 
     // Glitch effect logic
     function triggerGlitch() {
-      glitchRef.current.active = true;
-      glitchRef.current.frame = 0;
+      glitchState.active = true;
+      glitchState.frame = 0;
       // End glitch after 200ms
-      glitchRef.current.timer = setTimeout(() => {
-        glitchRef.current.active = false;
+      glitchState.timer = setTimeout(() => {
+        glitchState.active = false;
       }, 200);
       // Next glitch in 3-4 seconds
       setTimeout(triggerGlitch, 3000 + Math.random() * 1000);
@@ -63,13 +64,13 @@ function CircuitGrid({ width = 600, height = 200, nodeRows = 6, nodeCols = 14 })
     function draw() {
       // Draw to offscreen canvas for glitch effect
       let offCanvas, offCtx;
-      if (glitchRef.current.active) {
+      if (glitchState.active) {
         offCanvas = document.createElement('canvas');
         offCanvas.width = width;
         offCanvas.height = height;
         offCtx = offCanvas.getContext('2d');
       }
-      const drawCtx = glitchRef.current.active ? offCtx : ctx;
+      const drawCtx = glitchState.active ? offCtx : ctx;
 
       // Background
       drawCtx.fillStyle = '#101510';
@@ -123,7 +124,7 @@ function CircuitGrid({ width = 600, height = 200, nodeRows = 6, nodeCols = 14 })
       }
 
       // If glitching, composite with offsets and tint
-      if (glitchRef.current.active) {
+      if (glitchState.active) {
         ctx.clearRect(0, 0, width, height);
         // Main image
         ctx.drawImage(offCanvas, 0, 0);
@@ -153,8 +154,10 @@ function CircuitGrid({ width = 600, height = 200, nodeRows = 6, nodeCols = 14 })
     }
     animate();
     return () => {
+      const glitchTimer = glitchState.timer;
+
       cancelAnimationFrame(animationId);
-      if (glitchRef.current.timer) clearTimeout(glitchRef.current.timer);
+      if (glitchTimer) clearTimeout(glitchTimer);
     };
   }, [width, height, nodeRows, nodeCols]);
 

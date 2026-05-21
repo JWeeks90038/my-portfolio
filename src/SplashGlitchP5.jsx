@@ -15,6 +15,8 @@ const SplashGlitchP5 = ({ text = "Jonas Weeks" }) => {
   useEffect(() => {
     let myp5;
     let rafId;
+    let glitchIntervalId = null;
+    let glitchTimeoutId = null;
 
     function tryInitP5() {
       if (!sketchRef.current) return;
@@ -38,8 +40,6 @@ const SplashGlitchP5 = ({ text = "Jonas Weeks" }) => {
       let glitchText = text;
       let gradientBg;
       let glitchActive = false;
-      let glitchIntervalId = null;
-      let glitchTimeoutId = null;
 
       // Start glitch pulse after 2 seconds
       setTimeout(() => {
@@ -318,9 +318,8 @@ const SplashGlitchP5 = ({ text = "Jonas Weeks" }) => {
     return () => {
       if (myp5) myp5.remove();
       if (rafId) cancelAnimationFrame(rafId);
-      // Clear the glitch interval and timeout if they exist
-      if (typeof glitchIntervalId === 'number') clearInterval(glitchIntervalId);
-      if (typeof glitchTimeoutId === 'number') clearTimeout(glitchTimeoutId);
+      if (glitchIntervalId) clearInterval(glitchIntervalId);
+      if (glitchTimeoutId) clearTimeout(glitchTimeoutId);
     };
   }, [text]);
 

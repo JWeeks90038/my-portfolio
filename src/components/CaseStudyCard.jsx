@@ -1,3 +1,6 @@
+import Link from 'next/link';
+import { FaArrowRight } from 'react-icons/fa';
+
 export default function CaseStudyCard({ study }) {
   return (
     <article className="case-study-card page-panel" id={study.id}>
@@ -51,6 +54,11 @@ export default function CaseStudyCard({ study }) {
           <p>{study.lessons}</p>
         </section>
       </div>
+
+      <Link href={`/case-studies/${study.slug}`} className="app-card-link">
+        Read full case study page
+        <FaArrowRight />
+      </Link>
     </article>
   );
 }

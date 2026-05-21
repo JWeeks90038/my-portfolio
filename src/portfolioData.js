@@ -128,8 +128,12 @@ export const operatingPrinciples = [
 export const caseStudies = [
   {
     id: 'thriving-greens',
+    slug: 'thriving-greens',
     title: 'Thriving Greens',
     subtitle: 'Inventory-aware mobile commerce built around real supply constraints.',
+    seoTitle: 'Thriving Greens Case Study | Inventory-Aware Mobile Commerce App',
+    seoDescription:
+      'Case study for Thriving Greens, an inventory-aware mobile commerce app built with Expo and Firebase to align storefront UX with real supply constraints.',
     platforms: ['iOS', 'Android'],
     meta: ['Commerce', 'Inventory logic', 'Operational reliability'],
     problem:
@@ -150,8 +154,12 @@ export const caseStudies = [
   },
   {
     id: 'grubana',
+    slug: 'grubana',
     title: 'Grubana',
     subtitle: 'Realtime marketplace coordination for people and food trucks in motion.',
+    seoTitle: 'Grubana Case Study | Realtime Food Truck Marketplace App',
+    seoDescription:
+      'Case study for Grubana, a realtime marketplace app built around live vendor discovery, map-first UX, and mobile workflows for food truck coordination.',
     platforms: ['iOS', 'Android'],
     meta: ['Realtime map', 'Vendor workflows', 'Store submission'],
     problem:

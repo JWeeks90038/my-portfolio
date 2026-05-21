@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 

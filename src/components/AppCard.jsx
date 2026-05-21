@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import Image from 'next/image';
+import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
 
 export default function AppCard({ project }) {
@@ -7,7 +8,13 @@ export default function AppCard({ project }) {
       <div className="app-card-header">
         <div className="app-icon" aria-hidden="true">
           {project.iconImage ? (
-            <img className="app-icon-image" src={project.iconImage} alt="" loading="lazy" decoding="async" />
+            <Image
+              className="app-icon-image"
+              src={project.iconImage}
+              alt=""
+              width={64}
+              height={64}
+            />
           ) : (
             project.icon
           )}
@@ -44,7 +51,7 @@ export default function AppCard({ project }) {
 
       <div className="app-card-footer">
         <span className="outcome-tag">Mobile-first product system</span>
-        <Link to={`/case-studies#${project.id}`} className="app-card-link">
+        <Link href={`/case-studies/${project.id}`} className="app-card-link">
           Case study
           <FaArrowRight />
         </Link>
