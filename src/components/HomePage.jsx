@@ -1,36 +1,81 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaArrowRight, FaCheckCircle, FaMobileAlt, FaRegCircle, FaRocket } from 'react-icons/fa';
+import {
+  FaArrowRight,
+  FaBrain,
+  FaCheckCircle,
+  FaCode,
+  FaMobileAlt,
+  FaPaintBrush,
+  FaRegCircle,
+  FaRocket,
+  FaSearch,
+  FaServer,
+  FaTools,
+} from 'react-icons/fa';
 import AppCard from './AppCard';
-import { appProjects, operatingPrinciples, shippingSignals } from '../portfolioData';
+import {
+  appProjects,
+  credibilityStats,
+  operatingPrinciples,
+  serviceOfferings,
+  shippingSignals,
+  techStackGroups,
+  trustHighlights,
+} from '../portfolioData';
+
+const serviceIcons = {
+  'custom-websites': FaCode,
+  'mobile-apps': FaMobileAlt,
+  'saas-mvp': FaRocket,
+  'ai-integrations': FaBrain,
+  'ui-ux': FaPaintBrush,
+  'api-systems': FaServer,
+  'seo-optimization': FaSearch,
+  'startup-product': FaTools,
+};
 
 export default function HomePage() {
   const featuredApps = appProjects.slice(0, 2);
+  const heroProof = [
+    'SaaS MVPs and startup launches',
+    'AI-powered app workflows',
+    'Modern web and mobile delivery',
+  ];
 
   return (
     <div className="page page-home">
       <section className="hero-panel page-panel">
         <div className="eyebrow-row">
-          <span className="eyebrow-pill">Full Stack Web + Mobile Developer</span>
-          <span className="eyebrow-copy">React, Next.js, Node.js, and mobile product delivery across Southern California</span>
+          <span className="eyebrow-pill">Jonas Weeks</span>
+          <span className="eyebrow-copy">Full stack developer for startups, SaaS products, AI tools, and modern business platforms.</span>
         </div>
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="hero-kicker">Murrieta-based developer building performant web platforms and store-ready mobile apps.</p>
-            <h1>Full stack web and mobile products built to ship cleanly and perform in the real world.</h1>
+            <p className="hero-kicker">Murrieta, California based. Working with founders, startups, and businesses that need real product execution.</p>
+            <h1>Full Stack Web & Mobile App Developer</h1>
             <p className="hero-summary">
-              I design and ship React, Next.js, Node.js, and mobile app experiences that connect
-              product thinking, interface craft, backend systems, and release discipline. I work
-              with founders and businesses in Murrieta, Temecula, the Inland Empire, Los Angeles,
-              San Diego, and across Southern California.
+              I build modern websites, SaaS platforms, and AI-powered applications focused on
+              performance, design, and user experience. My work connects product strategy,
+              polished interfaces, backend systems, and launch-ready execution for ambitious teams.
             </p>
+            <div className="hero-proof-row" aria-label="Core positioning highlights">
+              {heroProof.map((item) => (
+                <span key={item} className="hero-proof-pill">
+                  {item}
+                </span>
+              ))}
+            </div>
             <div className="hero-actions">
               <Link href="/apps" className="primary-action">
-                Explore Apps
+                View Projects
                 <FaArrowRight />
               </Link>
-              <Link href="/case-studies" className="secondary-action">
-                View Case Studies
+              <Link href="/contact" className="secondary-action">
+                Hire Me
+              </Link>
+              <Link href="/contact" className="secondary-action hero-action-emphasis">
+                Let&apos;s Build Something
               </Link>
             </div>
           </div>
@@ -45,19 +90,19 @@ export default function HomePage() {
                 <div className="status-chip status-chip-live">Release pipeline healthy</div>
                 <div className="device-card-stack">
                   <div className="device-card">
-                    <span>Realtime state</span>
-                    <strong>Live mobile coordination</strong>
-                    <p>Map, sync, notifications</p>
+                    <span>Startup builds</span>
+                    <strong>Launch-ready product systems</strong>
+                    <p>SaaS, AI features, dashboards, and web apps</p>
                   </div>
                   <div className="device-card">
-                    <span>Store readiness</span>
-                    <strong>Review-safe release paths</strong>
-                    <p>Review-safe UX and submission workflows</p>
+                    <span>Product quality</span>
+                    <strong>Design and engineering working together</strong>
+                    <p>Fast, polished UI backed by real implementation</p>
                   </div>
                   <div className="device-card">
-                    <span>Operations</span>
-                    <strong>Business-critical support loops</strong>
-                    <p>Inventory, payments, and support loops</p>
+                    <span>Trust and delivery</span>
+                    <strong>Production-minded execution</strong>
+                    <p>APIs, launch flows, SEO, and ongoing iteration</p>
                   </div>
                 </div>
               </div>
@@ -78,7 +123,7 @@ export default function HomePage() {
       </section>
 
       <section className="signal-grid page-panel">
-        {shippingSignals.map((signal) => (
+        {credibilityStats.map((signal) => (
           <article key={signal.label} className="signal-card">
             <span>{signal.label}</span>
             <strong>{signal.value}</strong>
@@ -90,11 +135,11 @@ export default function HomePage() {
       <section className="page-section">
         <div className="section-heading">
           <div>
-            <span className="section-label">Featured Apps</span>
-            <h2>App experiences built for real operators, not portfolio theater.</h2>
+            <span className="section-label">Featured Projects</span>
+            <h2>Selected products presented like real case studies, not portfolio filler.</h2>
           </div>
           <Link href="/apps" className="text-link">
-            All apps
+            All projects
             <FaArrowRight />
           </Link>
         </div>
@@ -108,8 +153,51 @@ export default function HomePage() {
       <section className="page-section">
         <div className="section-heading">
           <div>
+            <span className="section-label">Services</span>
+            <h2>Hands-on product development for startups, business platforms, and ambitious app ideas.</h2>
+          </div>
+        </div>
+        <div className="service-grid">
+          {serviceOfferings.map((service) => {
+            const Icon = serviceIcons[service.key] || FaCode;
+
+            return (
+              <article key={service.key} className="service-card page-panel">
+                <div className="service-icon" aria-hidden="true">
+                  <Icon />
+                </div>
+                <div className="service-card-copy">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="page-section page-panel trust-banner">
+        <div className="section-heading compact-heading">
+          <div>
+            <span className="section-label">Credibility</span>
+            <h2>Built for founders and teams that need modern products to ship, convert, and scale.</h2>
+          </div>
+        </div>
+        <div className="trust-grid">
+          {trustHighlights.map((item) => (
+            <article key={item.quote} className="trust-card">
+              <strong>{item.quote}</strong>
+              <p>{item.context}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="page-section">
+        <div className="section-heading">
+          <div>
             <span className="section-label">Approach</span>
-            <h2>How I build and ship mobile products.</h2>
+            <h2>How I think about product development, design, and technical execution.</h2>
           </div>
         </div>
         <div className="principles-grid">
@@ -127,20 +215,20 @@ export default function HomePage() {
         <div className="section-heading compact-heading">
           <div>
             <span className="section-label">About</span>
-            <h2>From product framing to App Store approval.</h2>
+            <h2>Entrepreneurial product thinking backed by real engineering execution.</h2>
           </div>
         </div>
         <div className="about-preview-grid">
           <div className="editorial-copy">
             <p>
-              My work sits at the point where mobile interface design, backend architecture, and
-              shipping discipline meet. I like products that have to perform under real conditions:
-              live state, fulfillment constraints, payments, release pressure, and platform rules.
+              I like building products that solve real operational problems, not just look impressive
+              in a mockup. That means thinking like a founder, designing like a product team, and
+              implementing like the software will actually be used under pressure.
             </p>
             <p>
-              That means I do not treat mobile as a reskinned website. I think in flows, latency,
-              session context, operating system behavior, and the realities of app review. The result
-              is software that feels considered before it feels impressive.
+              My edge is the combination of design sensitivity, product judgment, and full stack
+              execution. I build SaaS MVPs, AI-powered workflows, mobile apps, and business websites
+              that feel sharper, more trustworthy, and more intentional than the average freelance build.
             </p>
           </div>
           <div className="portrait-card page-panel about-preview-portrait">
@@ -158,35 +246,58 @@ export default function HomePage() {
             <div className="timeline-row">
               <FaRegCircle />
               <div>
-                <strong>Product framing</strong>
-                <span>Clarify user jobs, operational constraints, and what must feel instant.</span>
+                <strong>Product strategy</strong>
+                <span>Clarify the user problem, the business model, and what actually needs to feel effortless.</span>
               </div>
             </div>
             <div className="timeline-row">
               <FaMobileAlt />
               <div>
-                <strong>Interface and system build</strong>
-                <span>Design app flows, real-time data paths, permissions, and platform behavior.</span>
+                <strong>Design and build</strong>
+                <span>Translate the idea into a polished web or mobile product with strong UX and clean technical foundations.</span>
               </div>
             </div>
             <div className="timeline-row">
               <FaRocket />
               <div>
-                <strong>Store submission and iteration</strong>
-                <span>Prepare releases, resolve review issues, and support the product after launch.</span>
+                <strong>Launch and iteration</strong>
+                <span>Ship confidently, improve performance, and keep evolving the product as real usage reveals what matters.</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <section className="page-section">
+        <div className="section-heading">
+          <div>
+            <span className="section-label">Tech Stack</span>
+            <h2>Modern technologies for building products that feel current and stay maintainable.</h2>
+          </div>
+        </div>
+        <div className="tech-grid">
+          {techStackGroups.map((group) => (
+            <article key={group.title} className="tech-card page-panel">
+              <span className="section-label">{group.title}</span>
+              <div className="tech-chip-row">
+                {group.items.map((item) => (
+                  <span key={item} className="stack-chip tech-chip">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="contact-banner page-panel">
         <div>
-          <span className="section-label">Available</span>
-          <h2>Open to full stack web builds, mobile app development, and product modernization work.</h2>
+          <span className="section-label">Let&apos;s Build</span>
+          <h2>Need a modern website, SaaS MVP, AI-powered app, or mobile product built with care?</h2>
         </div>
         <Link href="/contact" className="primary-action">
-          Start a Conversation
+          Let&apos;s Build Something
           <FaCheckCircle />
         </Link>
       </section>

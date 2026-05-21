@@ -577,7 +577,9 @@ textarea {
 .stack-chip,
 .meta-chip,
 .status-chip,
-.outcome-tag {
+.outcome-tag,
+.metric-chip,
+.hero-proof-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -781,6 +783,26 @@ h2 {
   justify-content: center;
 }
 
+.hero-proof-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.hero-proof-pill,
+.metric-chip {
+  padding: 0.55rem 0.8rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-soft);
+}
+
+.hero-action-emphasis {
+  border-color: rgba(143, 195, 255, 0.22);
+  background: rgba(143, 195, 255, 0.08);
+}
+
 .hero-panel .micro-list-row {
   align-items: center;
 }
@@ -892,6 +914,9 @@ h2 {
 .device-card,
 .signal-card,
 .principle-card,
+.service-card,
+.trust-card,
+.tech-card,
 .timeline-card,
 .portrait-card,
 .contact-method-card,
@@ -939,6 +964,8 @@ h2 {
 .micro-list-row strong,
 .signal-card strong,
 .principle-card h3,
+.service-card h3,
+.trust-card strong,
 .timeline-row strong,
 .app-card h3,
 .about-matrix-item h3,
@@ -955,6 +982,9 @@ h2 {
 .principles-grid,
 .app-list-grid,
 .signal-grid,
+.service-grid,
+.tech-grid,
+.trust-grid,
 .case-study-content,
 .case-study-summary,
 .about-page-grid,
@@ -971,6 +1001,9 @@ h2 {
 .principles-grid,
 .app-list-grid,
 .signal-grid,
+.service-grid,
+.tech-grid,
+.trust-grid,
 .case-study-content,
 .case-study-summary,
 .about-page-grid,
@@ -986,8 +1019,14 @@ h2 {
 }
 
 .signal-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   padding: 1rem;
+}
+
+.service-grid,
+.tech-grid,
+.trust-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .signal-card strong {
@@ -996,6 +1035,87 @@ h2 {
 
 .signal-card p {
   margin-top: 0.1rem;
+}
+
+.service-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  justify-items: start;
+  text-align: left;
+  gap: 1rem;
+}
+
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 16px;
+  background: rgba(143, 195, 255, 0.1);
+  color: var(--accent-strong);
+}
+
+.service-card-copy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.trust-banner {
+  gap: 1.5rem;
+}
+
+.trust-card {
+  justify-items: start;
+  text-align: left;
+}
+
+.trust-card p {
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.tech-card {
+  justify-items: start;
+  text-align: left;
+  gap: 1rem;
+}
+
+.tech-chip-row,
+.app-card-metrics,
+.website-results-row,
+.app-card-link-row,
+.website-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.app-card-category {
+  justify-self: center;
+}
+
+.app-card-story-grid,
+.website-story-grid {
+  display: grid;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.app-card-story-block,
+.website-story-block {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.app-card-story-block p,
+.website-story-block p {
+  color: var(--text-soft);
+  line-height: 1.65;
 }
 
 .two-up,
@@ -1435,6 +1555,24 @@ h2 {
   gap: 0.75rem;
 }
 
+.seo-copy-card,
+.seo-list-card,
+.seo-index-card {
+  width: 100%;
+  padding: 1.4rem;
+  justify-items: start;
+  text-align: left;
+}
+
+.seo-copy-card p,
+.seo-list-card p,
+.seo-list-card li,
+.seo-index-card p {
+  width: 100%;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
 .footer-link-groups {
   margin-top: 0.5rem;
 }
@@ -1467,8 +1605,17 @@ h2 {
 .seo-bullet-list {
   display: grid;
   gap: 0.7rem;
-  padding-left: 1.25rem;
+  padding-left: 0;
+  list-style: none;
   color: var(--text-soft);
+}
+
+.seo-bullet-list li {
+  list-style: none;
+}
+
+.seo-bullet-list li::marker {
+  content: '';
 }
 
 .seo-related-links {
@@ -1602,6 +1749,14 @@ h2 {
 .app-shell[data-theme='light'] .outcome-tag,
 .app-shell[data-theme='light'] .form-response {
   color: #173255;
+}
+
+.app-shell[data-theme='light'] .hero-proof-pill,
+.app-shell[data-theme='light'] .metric-chip,
+.app-shell[data-theme='light'] .app-card-story-block,
+.app-shell[data-theme='light'] .website-story-block,
+.app-shell[data-theme='light'] .service-icon {
+  color: #223246;
 }
 
 .app-shell[data-theme='light'] .store-badge {
@@ -1756,6 +1911,9 @@ h2 {
 @media (max-width: 900px) {
   .hero-grid,
   .signal-grid,
+  .service-grid,
+  .tech-grid,
+  .trust-grid,
   .two-up,
   .app-list-grid,
   .principles-grid,
@@ -1774,6 +1932,12 @@ h2 {
   .hero-device-cluster {
     justify-content: stretch;
     flex-direction: column;
+  }
+
+  .service-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
   }
 
   .hero-panel .device-card-stack,
@@ -1872,7 +2036,8 @@ h2 {
   .eyebrow-row,
   .section-heading,
   .hero-actions,
-  .contact-actions {
+  .contact-actions,
+  .hero-proof-row {
     flex-direction: column;
     align-items: center;
   }

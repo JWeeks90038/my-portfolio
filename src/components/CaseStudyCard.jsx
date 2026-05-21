@@ -43,11 +43,13 @@ export default function CaseStudyCard({ study }) {
       <div className="case-study-summary">
         <section className="case-study-section">
           <h3>Development Challenges</h3>
-          <ul>
+          <div className="seo-bullet-list" role="list">
             {study.challenges.map((challenge) => (
-              <li key={challenge}>{challenge}</li>
+              <p key={challenge} role="listitem">
+                {challenge}
+              </p>
             ))}
-          </ul>
+          </div>
         </section>
         <section className="case-study-section">
           <h3>Lessons Learned</h3>

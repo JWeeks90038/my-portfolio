@@ -7,9 +7,9 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-row">
         <div className="footer-copy">
-          <p className="footer-heading">Full stack web and mobile app development for products that need to ship cleanly.</p>
+          <p className="footer-heading">Modern websites, SaaS products, AI-powered workflows, and mobile apps built with product discipline.</p>
           <p>
-            Focused on React, Node.js, and mobile product systems for clients in Murrieta,
+            Focused on startup-minded product builds for founders and businesses in Murrieta,
             Temecula, the Inland Empire, Los Angeles, San Diego, and Southern California.
           </p>
           <div className="footer-link-groups" aria-label="SEO content links">
@@ -25,9 +25,9 @@ export default function SiteFooter() {
               <span className="store-presence-label">Service areas</span>
               <div className="footer-inline-links">
                 <Link href="/locations">All locations</Link>
-                <Link href="/locations/murrieta-web-developer">Murrieta</Link>
-                <Link href="/locations/temecula-web-developer">Temecula</Link>
-                <Link href="/locations/inland-empire-mobile-app-developer">Inland Empire</Link>
+                <Link href="/murrieta-web-developer">Murrieta</Link>
+                <Link href="/temecula-web-developer">Temecula</Link>
+                <Link href="/inland-empire-mobile-app-developer">Inland Empire</Link>
               </div>
             </div>
           </div>

@@ -52,11 +52,13 @@ export default function CaseStudyDetailPage({ study }) {
         <article className="page-panel seo-list-card">
           <span className="section-label">Challenges</span>
           <h2>Development challenges</h2>
-          <ul className="seo-bullet-list">
+          <div className="seo-bullet-list" role="list">
             {study.challenges.map((challenge) => (
-              <li key={challenge}>{challenge}</li>
+              <p key={challenge} role="listitem">
+                {challenge}
+              </p>
             ))}
-          </ul>
+          </div>
         </article>
         <article className="page-panel seo-list-card">
           <span className="section-label">Lessons</span>
