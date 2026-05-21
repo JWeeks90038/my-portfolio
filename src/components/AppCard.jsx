@@ -7,7 +7,7 @@ export default function AppCard({ project }) {
       <div className="app-card-header">
         <div className="app-icon" aria-hidden="true">
           {project.iconImage ? (
-            <img className="app-icon-image" src={project.iconImage} alt="" />
+            <img className="app-icon-image" src={project.iconImage} alt="" loading="lazy" decoding="async" />
           ) : (
             project.icon
           )}

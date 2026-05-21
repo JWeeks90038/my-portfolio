@@ -11,6 +11,7 @@ import ProjectsPage from './ProjectsPage';
 import FootagePage from './FootagePage';
 import WebsitesPage from './WebsitesPage';
 import ScrollToTop from './ScrollToTop';
+import Seo from './components/Seo';
 import { appProjects, operatingPrinciples, shippingSignals } from './portfolioData';
 import './App.css';
 
@@ -21,17 +22,18 @@ function HomePage() {
     <div className="page page-home">
       <section className="hero-panel page-panel">
         <div className="eyebrow-row">
-          <span className="eyebrow-pill">Mobile Product Developer</span>
-          <span className="eyebrow-copy">iOS + Android shipping experience from architecture to release</span>
+          <span className="eyebrow-pill">Full Stack Web + Mobile Developer</span>
+          <span className="eyebrow-copy">React, Next.js, Node.js, and mobile product delivery across Southern California</span>
         </div>
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="hero-kicker">Calm systems. Fast releases. Real mobile products.</p>
-            <h1>Building mobile apps that feel inevitable, reliable, and ready for the store.</h1>
+            <p className="hero-kicker">Murrieta-based developer building performant web platforms and store-ready mobile apps.</p>
+            <h1>Full stack web and mobile products built to ship cleanly and perform in the real world.</h1>
             <p className="hero-summary">
-              I design and ship mobile experiences that connect product thinking, interface craft,
-              backend systems, and release discipline. The focus is practical: build apps people can
-              trust, operators can run, and stores will approve.
+              I design and ship React, Next.js, Node.js, and mobile app experiences that connect
+              product thinking, interface craft, backend systems, and release discipline. I work
+              with founders and businesses in Murrieta, Temecula, the Inland Empire, Los Angeles,
+              San Diego, and across Southern California.
             </p>
             <div className="hero-actions">
               <Link to="/apps" className="primary-action">
@@ -153,7 +155,7 @@ function HomePage() {
             </p>
           </div>
           <div className="portrait-card page-panel about-preview-portrait">
-            <img className="portrait-image" src="/jw-headshot.png" alt="Jonas Weeks" />
+            <img className="portrait-image" src="/jw-headshot.png" alt="Jonas Weeks, full stack web and mobile app developer" loading="lazy" decoding="async" />
           </div>
           <div className="timeline-card about-preview-timeline">
             <div className="timeline-row">
@@ -184,7 +186,7 @@ function HomePage() {
       <section className="contact-banner page-panel">
         <div>
           <span className="section-label">Available</span>
-          <h2>Open to mobile app builds, product modernization, and release-focused consulting.</h2>
+          <h2>Open to full stack web builds, mobile app development, and product modernization work.</h2>
         </div>
         <Link to="/contact" className="primary-action">
           Start a Conversation
@@ -268,6 +270,7 @@ function AppShell() {
 
   return (
     <div className={`app-shell${isSplashing ? ' is-splashing' : ''}`} data-theme={theme}>
+      <Seo />
       <ScrollToTop />
       {showSplash ? <SplashScreen phase={splashPhase} reducedMotion={prefersReducedMotion} /> : null}
       <div className="ambient-backdrop" aria-hidden="true">
@@ -282,7 +285,7 @@ function AppShell() {
             <span className="brand-mark">JW</span>
             <div className="brand-copy">
               <strong>Jonas Weeks</strong>
-              <span>Mobile app developer for modern product systems</span>
+              <span>Full stack web and mobile app developer in Murrieta, California</span>
             </div>
           </Link>
           <div className="topbar-controls">

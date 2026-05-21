@@ -43,12 +43,15 @@ export default function ContactPage() {
       <section className="contact-grid">
         <article className="contact-copy page-panel">
           <p>
-            I am available for new mobile app builds, product redesigns, and focused consulting on
-            architecture, release strategy, or App Store and Play Store readiness.
+            I am available for full stack web development, mobile app builds, product redesigns,
+            and focused consulting on architecture, release strategy, or App Store and Play Store
+            readiness.
           </p>
           <p>
-            If you already have a product in motion, I can help tighten the mobile experience,
-            improve system reliability, and reduce friction between development and shipping.
+            If you already have a product in motion, I can help tighten the web or mobile
+            experience, improve system reliability, and reduce friction between development and
+            shipping for teams in Murrieta, Temecula, the Inland Empire, Los Angeles, San Diego,
+            and across Southern California.
           </p>
 
           <div className="contact-methods">

@@ -11,21 +11,22 @@ export default function AboutPage() {
       <section className="about-page-grid">
         <article className="about-copy page-panel">
           <p>
-            I am a mobile app developer focused on products that have to work in the real world,
-            not just in a polished demo. My strength is connecting interface quality with the system
-            decisions underneath it: data shape, permissions, release behavior, operational edge
-            cases, and the realities of running software after launch.
+            I am a full stack web and mobile app developer based in Murrieta, focused on products
+            that have to work in the real world, not just in a polished demo. My strength is
+            connecting interface quality with the system decisions underneath it: data shape,
+            permissions, release behavior, operational edge cases, and the realities of running
+            software after launch.
           </p>
           <p>
-            I have shipped apps across both Apple App Store and Google Play, which means I think
-            about mobile development as a full lifecycle practice. Product structure, build hygiene,
-            platform constraints, review readiness, and post-release iteration are all part of the
-            work.
+            I have shipped apps across both Apple App Store and Google Play and built web products
+            with React and Node.js, which means I think about development as a full lifecycle
+            practice. Product structure, build hygiene, platform constraints, performance, review
+            readiness, and post-release iteration are all part of the work.
           </p>
           <p>
-            The visual direction I prefer mirrors how I build products: calm, spatial, precise, and
-            quietly advanced. I care about interfaces that feel natural enough to trust and refined
-            enough to stand out without trying too hard.
+            I work with clients across Temecula Valley, the Inland Empire, Riverside County, Los
+            Angeles, San Diego, and the wider Southern California market. The visual direction I
+            prefer mirrors how I build products: calm, spatial, precise, and quietly advanced.
           </p>
         </article>
 

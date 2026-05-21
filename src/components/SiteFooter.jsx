@@ -5,16 +5,16 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-row">
         <div className="footer-copy">
-          <p className="footer-heading">Mobile app development for products that need to ship cleanly.</p>
+          <p className="footer-heading">Full stack web and mobile app development for products that need to ship cleanly.</p>
           <p>
-            Focused on calm interfaces, strong systems, and release-ready execution across iOS and
-            Android.
+            Focused on React, Node.js, and mobile product systems for clients in Murrieta,
+            Temecula, the Inland Empire, Los Angeles, San Diego, and Southern California.
           </p>
           <div className="store-presence" aria-label="Published platforms">
             <span className="store-presence-label">Shipped to</span>
             <div className="store-badge-row">
-              <img src="/apple-app-store-logo.png" alt="Apple App Store" className="store-badge" />
-              <img src="/google-play-store-logo.png" alt="Google Play" className="store-badge" />
+              <img src="/apple-app-store-logo.png" alt="Apple App Store" className="store-badge" loading="lazy" decoding="async" />
+              <img src="/google-play-store-logo.png" alt="Google Play" className="store-badge" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>

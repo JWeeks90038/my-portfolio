@@ -6,10 +6,11 @@ export default function WebsitesPage() {
     <div className="page page-websites">
       <section className="page-panel page-header-panel">
         <span className="section-label">Websites</span>
-        <h1>Selected websites built for real businesses, client trust, and operational clarity.</h1>
+        <h1>Selected websites and full stack web builds for real businesses, client trust, and operational clarity.</h1>
         <p className="page-intro">
           These projects show the web side of my work: marketing sites, service businesses, and
-          browser-based product surfaces designed to feel clear, credible, and ready to use.
+          browser-based product surfaces built with modern React and full stack thinking to feel
+          clear, credible, and ready to use.
         </p>
       </section>
 
@@ -17,7 +18,7 @@ export default function WebsitesPage() {
         {websiteProjects.map((project) => (
           <article key={project.id} className="website-card page-panel">
             <div className="website-card-media">
-              <img className="website-card-image" src={project.image} alt={`${project.name} preview`} />
+              <img className="website-card-image" src={project.image} alt={`${project.name} website preview`} loading="lazy" decoding="async" />
             </div>
 
             <div className="website-card-body">
