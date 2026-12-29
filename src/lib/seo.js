@@ -180,13 +180,13 @@ export function buildPersonSchema() {
     jobTitle: 'Full Stack Web Developer and Mobile App Developer',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Murrieta',
+      addressLocality: 'Southern California',
       addressRegion: 'CA',
       addressCountry: 'US',
     },
     homeLocation: {
       '@type': 'Place',
-      name: 'Murrieta, California',
+      name: 'Southern California',
     },
     email: 'jonasweeks.dev@gmail.com',
     sameAs: [

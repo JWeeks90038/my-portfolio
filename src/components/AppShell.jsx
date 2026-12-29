@@ -100,7 +100,7 @@ export default function AppShell({ children }) {
             <span className="brand-mark">JW</span>
             <div className="brand-copy">
               <strong>Jonas Weeks</strong>
-              <span>Full stack web and mobile app developer in Murrieta, California</span>
+              <span>Full stack web and mobile app developer in Southern California</span>
             </div>
           </Link>
           <div className="topbar-controls">

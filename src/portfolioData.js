@@ -171,6 +171,24 @@ export const appProjects = [
 
 export const websiteProjects = [
   {
+    id: 'wave-engine-studio',
+    name: 'Wave Engine Studio',
+    category: 'Music & Creative',
+    url: 'https://waveenginemusic.com/',
+    githubUrl: '',
+    image: '/wave engine thumbnail.png',
+    summary:
+      'A music-focused website featuring independent artists, featured videos, and the Freedom Unfiltered apparel collection.',
+    problem:
+      'Bring Wave Engine Studio’s music, video content, and apparel together in one destination.',
+    solution:
+      'Created a site featuring Wave Engine releases, independent artists, video premieres, and the apparel collection.',
+    highlights: ['Independent music', 'Featured video', 'Freedom Unfiltered apparel'],
+    outcome:
+      'A single place to discover independent music, watch featured videos, and explore Freedom Unfiltered apparel.',
+    results: [],
+  },
+  {
     id: 'thriving-greens-web',
     name: 'Thriving Greens',
     category: 'Business Websites',

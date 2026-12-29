@@ -51,7 +51,7 @@ export const socialVideos = [
 export const resumePdfPath = '';
 
 export const homeNarrative = {
-  heroEyebrow: 'Murrieta, California',
+  heroEyebrow: 'Southern California',
   heroName: 'Jonas Weeks',
   heroTitle: 'Healthcare × Technology × Innovation',
   heroSummary:
@@ -152,6 +152,20 @@ export const technicalFoundation = [
 ];
 
 export const workProjects = [
+  {
+    id: 'wave-engine-studio',
+    category: 'Music Website',
+    title: 'Wave Engine Studio',
+    whatItIs:
+      'A music-focused website featuring independent artists, featured videos, and Freedom Unfiltered apparel.',
+    explored:
+      'How to bring the studio’s music, video releases, and apparel together in one destination.',
+    built:
+      'A website featuring Wave Engine releases, independent artists, video premieres, and the apparel collection.',
+    href: 'https://waveenginemusic.com/',
+    linkLabel: 'Visit website',
+    external: true,
+  },
   {
     id: 'thriving-greens',
     category: 'Mobile Product',

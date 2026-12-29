@@ -5,6 +5,10 @@ import SocialVideoCarousel from './SocialVideoCarousel';
 import { educationEntries, healthcareVenture, socialLinks, workProjects } from '../profileContent';
 
 const projectImages = {
+  'wave-engine-studio': {
+    src: '/wave engine thumbnail.png',
+    alt: 'Wave Engine Studio homepage featuring independent music artwork and a patriotic banner',
+  },
   'thriving-greens': { src: '/icon.png', alt: 'Thriving Greens brand artwork' },
   grubana: { src: '/grubana-thumbnail.png', alt: 'Grubana project artwork' },
   'mindful-gateway-therapy': { src: '/MGT-Screenshot.png', alt: 'Mindful Gateway Therapy website' },
@@ -18,7 +22,7 @@ export default function HomePage() {
     <div className="home-editorial">
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero-copy">
-          <p className="home-kicker"><span></span> Murrieta, California &nbsp; / &nbsp; Jonas Weeks</p>
+          <p className="home-kicker"><span></span> Southern California &nbsp; / &nbsp; Jonas Weeks</p>
           <h1 id="home-title">Creative work.<br /><em>Social video.</em><br />A future in<br />healthcare.</h1>
           <p className="home-hero-summary">
             I&apos;m Jonas. I build digital experiences and study the systems behind healthcare.

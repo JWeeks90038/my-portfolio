@@ -61,13 +61,15 @@ export default function WebsitesPage() {
                 <p>{project.outcome}</p>
               </div>
 
-              <div className="website-results-row" aria-label="Project results">
-                {project.results.map((item) => (
-                  <span key={item} className="metric-chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
+              {project.results.length ? (
+                <div className="website-results-row" aria-label="Project results">
+                  {project.results.map((item) => (
+                    <span key={item} className="metric-chip">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
 
               <div className="website-link-row">
                 {project.url ? (

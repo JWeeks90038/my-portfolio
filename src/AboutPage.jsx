@@ -11,7 +11,7 @@ export default function AboutPage() {
       <section className="about-page-grid">
         <article className="about-copy page-panel">
           <p>
-            I am a full stack web and mobile app developer based in Murrieta, California, focused on
+            I am a full stack web and mobile app developer based in Southern California, focused on
             building products that feel modern, useful, and commercially real. I care about the work
             living beyond a launch announcement, which means thinking through product structure,
             usability, technical tradeoffs, performance, and what the software needs to do once real
