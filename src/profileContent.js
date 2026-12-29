@@ -13,6 +13,41 @@ export const socialLinks = {
   linkedin: 'https://www.linkedin.com/in/jonas-weeks-447136a4',
 };
 
+export const socialVideos = [
+  {
+    id: 'happy-250th-america',
+    title: 'Happy 250th, America! Land of the free.',
+    platform: 'Facebook',
+    href: 'https://fb.watch/LPO-CocwQa/',
+    thumbnail: '/250 thumbnail.png',
+    thumbnailAlt: 'Bald eagle in front of an American flag with the text Happy 250th, America.',
+  },
+  {
+    id: 'live-free-america',
+    title: 'Live Free, America!!',
+    platform: 'Facebook',
+    href: 'https://fb.watch/LPPrips2Ak/',
+    thumbnail: '/live-free-america-thumbnail.jpg',
+    thumbnailAlt: 'American flag flying over the New York City skyline with the words Blue. Turn it up!!',
+  },
+  {
+    id: 'america-lets-go',
+    title: "America, let's go!",
+    platform: 'Facebook',
+    href: 'https://fb.watch/LPPU2INQww/',
+    thumbnail: '/america-lets-go-thumbnail.jpg',
+    thumbnailAlt: 'American flag above a body of water with the word America overlaid.',
+  },
+  {
+    id: 'remember-john-wayne',
+    title: 'Remember the name: John Wayne!',
+    platform: 'Facebook',
+    href: 'https://fb.watch/LPQ2PBy-YI/',
+    thumbnail: '/remember-john-wayne-thumbnail.jpg',
+    thumbnailAlt: 'John Wayne on horseback beneath the words Remember the Name John Wayne.',
+  },
+];
+
 export const resumePdfPath = '';
 
 export const homeNarrative = {

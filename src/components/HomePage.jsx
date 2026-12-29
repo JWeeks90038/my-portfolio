@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import SocialVideoCarousel from './SocialVideoCarousel';
 import { educationEntries, healthcareVenture, socialLinks, workProjects } from '../profileContent';
 
 const projectImages = {
@@ -81,11 +82,11 @@ export default function HomePage() {
       </section>
 
       <section className="home-video home-section" id="social-video">
-        <div className="home-video-mark" aria-hidden="true"><span>JW</span><small>STORIES / IN MOTION</small></div>
+        <SocialVideoCarousel />
         <div className="home-video-copy">
           <p className="home-label">02 / Facebook &amp; social video</p>
           <h2>Stories made<br /><em>to move.</em></h2>
-          <p>Social video has its own place here. Facebook links and video examples will be added when available.</p>
+          <p>Browse one social video at a time. Each preview opens the original Facebook post.</p>
           <Link href="/contact" className="home-button home-button--outline">Get in touch <FaArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
