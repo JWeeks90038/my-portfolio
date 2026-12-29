@@ -33,9 +33,9 @@ const sharedKeywords = [
 
 export const pageSeo = {
   '/': {
-    title: 'Jonas Weeks | Full Stack Web Developer & Mobile App Developer in Murrieta, CA',
+    title: 'Jonas Weeks | Creative Work & Healthcare Administration',
     description:
-      'Jonas Weeks is a Murrieta-based full stack web developer and mobile app developer building React, Next.js, Node.js, and React Native products for clients across Temecula, the Inland Empire, Los Angeles, San Diego, and Southern California.',
+      'Explore the digital projects, social video interests, and Health Services Administration journey of Jonas Weeks.',
   },
   '/apps': {
     title: 'Mobile App Developer Murrieta, CA | iOS, Android, React Native',

@@ -1,5 +1,6 @@
 import '../index.css';
 import '../App.css';
+import '../home.css';
 import AppShell from '../components/AppShell';
 import StructuredData from '../components/StructuredData';
 import { buildPersonSchema, buildServiceSchema, siteMetadata } from '../lib/seo';

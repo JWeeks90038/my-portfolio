@@ -1,173 +1,78 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  FaArrowRight,
-  FaBrain,
-  FaCheckCircle,
-  FaCode,
-  FaMobileAlt,
-  FaPaintBrush,
-  FaRegCircle,
-  FaRocket,
-  FaSearch,
-  FaServer,
-  FaTools,
-} from 'react-icons/fa';
-import AppCard from './AppCard';
-import {
-  appProjects,
-  credibilityStats,
-  operatingPrinciples,
-  serviceOfferings,
-  shippingSignals,
-  techStackGroups,
-  trustHighlights,
-} from '../portfolioData';
+import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { educationEntries, healthcareVenture, socialLinks, workProjects } from '../profileContent';
 
-const serviceIcons = {
-  'custom-websites': FaCode,
-  'mobile-apps': FaMobileAlt,
-  'saas-mvp': FaRocket,
-  'ai-integrations': FaBrain,
-  'ui-ux': FaPaintBrush,
-  'api-systems': FaServer,
-  'seo-optimization': FaSearch,
-  'startup-product': FaTools,
+const projectImages = {
+  'thriving-greens': { src: '/icon.png', alt: 'Thriving Greens brand artwork' },
+  grubana: { src: '/grubana-thumbnail.png', alt: 'Grubana project artwork' },
+  'mindful-gateway-therapy': { src: '/MGT-Screenshot.png', alt: 'Mindful Gateway Therapy website' },
+  'stellar-merit-statuary': { src: '/stellar-merit-image.png', alt: 'Stellar Merit Statuary website' },
 };
 
 export default function HomePage() {
-  const featuredApps = appProjects.slice(0, 2);
-  const heroProof = [
-    'SaaS MVPs and startup launches',
-    'AI-powered app workflows',
-    'Modern web and mobile delivery',
-  ];
+  const education = educationEntries[0];
 
   return (
-    <div className="page page-home">
-      <section className="hero-panel page-panel">
-        <div className="eyebrow-row">
-          <span className="eyebrow-copy">Full stack developer for startups, SaaS products, AI tools, and modern business platforms.</span>
+    <div className="home-editorial">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <p className="home-kicker"><span></span> Murrieta, California &nbsp; / &nbsp; Jonas Weeks</p>
+          <h1 id="home-title">Creative work.<br /><em>Social video.</em><br />A future in<br />healthcare.</h1>
+          <p className="home-hero-summary">
+            I&apos;m Jonas. I build digital experiences and study the systems behind healthcare.
+            Different fields, one curiosity about how things work and how people connect.
+          </p>
+          <div className="home-actions">
+            <a href="#selected-work" className="home-button home-button--red">Explore My Work <FaArrowRight aria-hidden="true" /></a>
+            <Link href="/contact" className="home-button home-button--outline">Contact Me <FaArrowRight aria-hidden="true" /></Link>
+          </div>
         </div>
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="hero-kicker">Murrieta, California based. Working with founders, startups, and businesses that need real product execution.</p>
-            <h1>Full Stack Web & Mobile App Developer</h1>
-            <p className="hero-summary">
-              I build modern websites, SaaS platforms, and AI-powered applications focused on
-              performance, design, and user experience. My work connects product strategy,
-              polished interfaces, backend systems, and launch-ready execution for ambitious teams.
-            </p>
-            <div className="hero-proof-row" aria-label="Core positioning highlights">
-              {heroProof.map((item) => (
-                <span key={item} className="hero-proof-pill">
-                  {item}
-                </span>
-              ))}
-            </div>
-            <div className="hero-actions">
-              <Link href="/apps" className="primary-action">
-                View Projects
-                <FaArrowRight />
-              </Link>
-              <Link href="/contact" className="secondary-action">
-                Hire Me
-              </Link>
-              <Link href="/contact" className="secondary-action hero-action-emphasis">
-                Let&apos;s Build Something
-              </Link>
-            </div>
-          </div>
+        <div className="home-hero-portrait">
+          <Image src="/jonas-img.png" alt="Jonas Weeks" fill priority sizes="(max-width: 760px) 100vw, 45vw" />
+          <div className="home-portrait-caption"><span>JW / 01</span><span>Creative &amp; curious<br />California, USA</span></div>
+        </div>
+        <div className="home-hero-bottom"><span>Independent perspective. Purposeful work.</span><span>Scroll to explore ↓</span></div>
+      </section>
 
-          <div className="hero-device-cluster" aria-hidden="true">
-            <div className="device-shell device-primary">
-              <div className="device-topline">
-                <span>Live product system</span>
-                <span>Shipping</span>
-              </div>
-              <div className="device-screen">
-                <div className="status-chip status-chip-live">Release pipeline healthy</div>
-                <div className="device-card-stack">
-                  <div className="device-card">
-                    <span>Startup builds</span>
-                    <strong>Launch-ready product systems</strong>
-                    <p>SaaS, AI features, dashboards, and web apps</p>
-                  </div>
-                  <div className="device-card">
-                    <span>Product quality</span>
-                    <strong>Design and engineering working together</strong>
-                    <p>Fast, polished UI backed by real implementation</p>
-                  </div>
-                  <div className="device-card">
-                    <span>Trust and delivery</span>
-                    <strong>Production-minded execution</strong>
-                    <p>APIs, launch flows, SEO, and ongoing iteration</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <nav className="home-section-nav" aria-label="Explore this page">
+        <a href="#selected-work"><span>01</span> Portfolio &amp; creative <FaArrowRight aria-hidden="true" /></a>
+        <a href="#social-video"><span>02</span> Facebook &amp; social video <FaArrowRight aria-hidden="true" /></a>
+        <a href="#healthcare-focus"><span>03</span> Healthcare administration <FaArrowRight aria-hidden="true" /></a>
+      </nav>
 
-            <div className="device-shell device-secondary">
-              <div className="micro-list">
-                {shippingSignals.map((signal) => (
-                  <div key={signal.label} className="micro-list-row">
-                    <span>{signal.label}</span>
-                    <strong>{signal.value}</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+      <section className="home-about home-section" id="about-jonas">
+        <div><p className="home-label">The person behind the work</p><h2>Different paths.<br /><em>Shared perspective.</em></h2></div>
+        <div className="home-about-copy">
+          <p>I come from a software development background, where I learned to think about people, systems, and the details that make an experience work.</p>
+          <p>Now, alongside creative and digital work, I&apos;m studying Health Services Administration and exploring how technology and operations shape healthcare.</p>
+          <Link href="/about" className="home-text-link">More about me <FaArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
 
-      <section className="signal-grid page-panel">
-        {credibilityStats.map((signal) => (
-          <article key={signal.label} className="signal-card">
-            <span>{signal.label}</span>
-            <strong>{signal.value}</strong>
-            <p>{signal.note}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="page-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-label">Featured Projects</span>
-            <h2>Selected products presented like real case studies, not portfolio filler.</h2>
-          </div>
-          <Link href="/apps" className="text-link">
-            All projects
-            <FaArrowRight />
-          </Link>
+      <section className="home-work home-section" id="selected-work">
+        <div className="home-section-heading">
+          <div><p className="home-label">01 / Portfolio &amp; creative</p><h2>Made with<br /><em>purpose.</em></h2></div>
+          <div><p>A selection of digital products and websites, built around real people and practical needs.</p><Link href="/case-studies" className="home-text-link">All selected work <FaArrowRight aria-hidden="true" /></Link></div>
         </div>
-        <div className="card-grid two-up">
-          {featuredApps.map((project) => (
-            <AppCard key={project.id} project={project} />
-          ))}
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-label">Services</span>
-            <h2>Hands-on product development for startups, business platforms, and ambitious app ideas.</h2>
-          </div>
-        </div>
-        <div className="service-grid">
-          {serviceOfferings.map((service) => {
-            const Icon = serviceIcons[service.key] || FaCode;
-
+        <div className="home-project-grid">
+          {workProjects.map((project, index) => {
+            const image = projectImages[project.id];
             return (
-              <article key={service.key} className="service-card page-panel">
-                <div className="service-icon" aria-hidden="true">
-                  <Icon />
+              <article className="home-project" key={project.id}>
+                <div className="home-project-image">
+                  {image ? <Image src={image.src} alt={image.alt} fill sizes="(max-width: 760px) 100vw, 50vw" /> : null}
+                  <span className="home-project-number">0{index + 1}</span>
                 </div>
-                <div className="service-card-copy">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
+                <div className="home-project-copy">
+                  <p className="home-project-category">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.whatItIs}</p>
+                  {project.href && (project.external ? (
+                    <a href={project.href} target="_blank" rel="noreferrer" className="home-text-link">{project.linkLabel} <FaArrowRight aria-hidden="true" /></a>
+                  ) : (
+                    <Link href={project.href} className="home-text-link">{project.linkLabel} <FaArrowRight aria-hidden="true" /></Link>
+                  ))}
                 </div>
               </article>
             );
@@ -175,133 +80,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="page-section page-panel trust-banner">
-        <div className="section-heading compact-heading">
-          <div>
-            <span className="section-label">Credibility</span>
-            <h2>Built for founders and teams that need modern products to ship, convert, and scale.</h2>
-          </div>
-        </div>
-        <div className="trust-grid">
-          {trustHighlights.map((item) => (
-            <article key={item.quote} className="trust-card">
-              <strong>{item.quote}</strong>
-              <p>{item.context}</p>
-            </article>
-          ))}
+      <section className="home-video home-section" id="social-video">
+        <div className="home-video-mark" aria-hidden="true"><span>JW</span><small>STORIES / IN MOTION</small></div>
+        <div className="home-video-copy">
+          <p className="home-label">02 / Facebook &amp; social video</p>
+          <h2>Stories made<br /><em>to move.</em></h2>
+          <p>Social video has its own place here. Facebook links and video examples will be added when available.</p>
+          <Link href="/contact" className="home-button home-button--outline">Get in touch <FaArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
 
-      <section className="page-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-label">Approach</span>
-            <h2>How I think about product development, design, and technical execution.</h2>
-          </div>
+      <section className="home-health home-section" id="healthcare-focus">
+        <div className="home-health-heading">
+          <p className="home-label">03 / Healthcare administration</p>
+          <h2>Better systems.<br /><em>Human impact.</em></h2>
+          <p>Healthcare is a distinct professional direction for me: a chance to learn about the people, information, and operations behind the delivery of care.</p>
+          <Link href="/about" className="home-text-link">About my direction <FaArrowRight aria-hidden="true" /></Link>
         </div>
-        <div className="principles-grid">
-          {operatingPrinciples.map((principle) => (
-            <article key={principle.title} className="principle-card">
-              <div className="principle-icon">{principle.icon}</div>
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
-            </article>
-          ))}
+        <div className="home-health-details">
+          <div><span>Education / In progress</span><h3>{education.program}</h3><p>{education.institution}<br />{education.timeframe}</p></div>
+          <div><span>Current direction</span><h3>{healthcareVenture.title}</h3><p>{healthcareVenture.summary}</p></div>
         </div>
       </section>
 
-      <section className="page-section about-preview-panel" id="about-preview">
-        <div className="section-heading compact-heading">
-          <div>
-            <span className="section-label">About</span>
-            <h2>Entrepreneurial product thinking backed by real engineering execution.</h2>
-          </div>
+      <section className="home-contact home-section" id="connect">
+        <div><p className="home-label">Let&apos;s connect</p><h2>Have something<br /><em>in mind?</em></h2><p>Whether it&apos;s creative work, technology, or healthcare, I&apos;d like to hear from you.</p></div>
+        <div className="home-contact-actions">
+          <a href={socialLinks.email} className="home-button home-button--red"><FaEnvelope aria-hidden="true" /> Email Jonas <FaArrowRight aria-hidden="true" /></a>
+          <div><a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><FaLinkedin aria-hidden="true" /> LinkedIn</a><a href={socialLinks.github} target="_blank" rel="noreferrer"><FaGithub aria-hidden="true" /> GitHub</a><Link href="/contact">Contact form</Link></div>
         </div>
-        <div className="about-preview-grid">
-          <div className="editorial-copy">
-            <p>
-              I like building products that solve real operational problems, not just look impressive
-              in a mockup. That means thinking like a founder, designing like a product team, and
-              implementing like the software will actually be used under pressure.
-            </p>
-            <p>
-              My edge is the combination of design sensitivity, product judgment, and full stack
-              execution. I build SaaS MVPs, AI-powered workflows, mobile apps, and business websites
-              that feel sharper, more trustworthy, and more intentional than the average freelance build.
-            </p>
-          </div>
-          <div className="portrait-card page-panel about-preview-portrait">
-            <div className="portrait-frame">
-              <Image
-                className="portrait-image"
-                src="/jw-headshot.png"
-                alt="Jonas Weeks, full stack web and mobile app developer"
-                fill
-                sizes="(max-width: 768px) 100vw, 320px"
-              />
-            </div>
-          </div>
-          <div className="timeline-card about-preview-timeline">
-            <div className="timeline-row">
-              <FaRegCircle />
-              <div>
-                <strong>Product strategy</strong>
-                <span>Clarify the user problem, the business model, and what actually needs to feel effortless.</span>
-              </div>
-            </div>
-            <div className="timeline-row">
-              <FaMobileAlt />
-              <div>
-                <strong>Design and build</strong>
-                <span>Translate the idea into a polished web or mobile product with strong UX and clean technical foundations.</span>
-              </div>
-            </div>
-            <div className="timeline-row">
-              <FaRocket />
-              <div>
-                <strong>Launch and iteration</strong>
-                <span>Ship confidently, improve performance, and keep evolving the product as real usage reveals what matters.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-label">Tech Stack</span>
-            <h2>Modern technologies for building products that feel current and stay maintainable.</h2>
-          </div>
-        </div>
-        <div className="tech-grid">
-          {techStackGroups.map((group) => (
-            <article key={group.title} className="tech-card page-panel">
-              <div className="tech-card-header">
-                <span className="section-label">Tech Focus</span>
-                <h3>{group.title}</h3>
-              </div>
-              <div className="tech-list" role="list">
-                {group.items.map((item) => (
-                  <span key={item} className="tech-list-item" role="listitem">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="contact-banner page-panel">
-        <div>
-          <span className="section-label">Let&apos;s Build</span>
-          <h2>Need a modern website, SaaS MVP, AI-powered app, or mobile product built with care?</h2>
-        </div>
-        <Link href="/contact" className="primary-action">
-          Let&apos;s Build Something
-          <FaCheckCircle />
-        </Link>
       </section>
     </div>
   );
